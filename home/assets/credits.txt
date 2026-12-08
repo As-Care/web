@@ -1,0 +1,10 @@
+Music
+Dance of the Sugar Plum Fairies (ISRC USUAN1100270)
+Music by Pyotr Ilyich Tchaikovsky, arrangement and recording by Kevin MacLeod (incompetech.com).
+https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100270
+Licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+The local MP3 is re-encoded from the original recording. The two scene recordings include a faded excerpt of the same track.
+
+Rendering
+Three.js r160, MIT. See three-LICENSE.txt.

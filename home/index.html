@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#040d18">
+  <link rel="icon" type="image/x-icon" href="./favicon.ico">
+  <link rel="license" href="./assets/credits.txt">
+  <title>冬夜 · 圣诞树</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; background: #040d18; overflow: hidden; }
+    main { position: fixed; inset: 0; overflow: hidden; touch-action: none; background: #040d18; }
+    .still main::before { content: ""; position: absolute; inset: 0; background: url("./assets/winter-night.webp") center / cover no-repeat; }
+    .still main::before, .still #film { transform-origin: 0 0; transform: translate(var(--scene-left, 0%), var(--scene-top, 0%)) scale(var(--scene-scale, 1)); }
+    @media (max-aspect-ratio: 1/1) { .still main::before { background-image: url("./assets/winter-night-portrait.webp"); } }
+    canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    :focus-visible { outline: 2px solid #f3d68d; outline-offset: -4px; }
+    .controls { z-index: 1; position: fixed; display: flex; gap: 8px; right: max(20px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); }
+    .still #winter { visibility: hidden; }
+    #film, .no-script-film { position: absolute; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    button {
+      width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%;
+      border: 1px solid #c3d9cd45; color: #d8e3db; background: #06151cc9; cursor: pointer; }
+    button:hover { border-color: #dfcc95; color: #ffeabb; }
+    .zoom-controls { display: flex; align-items: center; overflow: hidden; border: 1px solid #c3d9cd45; border-radius: 24px; background: #06151cc9; }
+    .zoom-controls button { height: 42px; border: 0; border-radius: 0; background: transparent; }
+    .zoom-controls button:hover:not(:disabled) { background: #c3d9cd15; }
+    .zoom-controls button:disabled { opacity: .35; cursor: default; }
+    #zoom-reset { width: 48px; font: 500 .875rem/1 system-ui,sans-serif; font-variant-numeric: tabular-nums; }
+    .zoom-controls svg { width: 16px; height: 16px; }
+    button svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+    button[aria-pressed="false"] .waves, button[aria-pressed="true"] .mute { display: none; }
+  </style>
+  <noscript><style>
+    main { background: #040d18 url("./assets/winter-night.webp") center / cover no-repeat; }
+    @media (max-aspect-ratio: 1/1) { main { background-image: url("./assets/winter-night-portrait.webp"); } }
+    .controls { display: none; }
+    @media (prefers-reduced-motion: reduce) { .no-script-film { display: none; } }
+  </style></noscript>
+</head>
+<body>
+  <main tabindex="0" aria-label="极光下的冰湖上，飞星画出圣诞树。星光落下后，枝层依次显现，灯带随呼吸明暗。拖动或按左右方向键转动视角，滚动或双指捏合缩放，按 0 恢复初始大小。">
+    <video id="film" playsinline muted preload="none" hidden aria-hidden="true"></video>
+    <noscript><video class="no-script-film" playsinline autoplay muted loop aria-hidden="true">
+      <source media="(max-aspect-ratio: 1/1)" src="./assets/overture-portrait.mp4" type="video/mp4">
+      <source src="./assets/overture-landscape.mp4" type="video/mp4">
+    </video></noscript>
+    <canvas id="winter" aria-hidden="true"></canvas>
+  </main>
+  <audio id="music" loop preload="none" src="./assets/sugar-plum.mp3"></audio>
+  <div class="controls">
+  <div class="zoom-controls" role="group" aria-label="画面缩放">
+    <button type="button" id="zoom-out" aria-label="缩小" title="缩小（−）">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+    </button>
+    <button type="button" id="zoom-reset" aria-label="当前缩放 100%，恢复初始大小" title="恢复初始大小（0）">100%</button>
+    <button type="button" id="zoom-in" aria-label="放大" title="放大（＋）">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg>
+    </button>
+  </div>
+  <button type="button" id="replay" title="重播开场" aria-label="重播开场">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 10a7.5 7.5 0 1 1 .8 6.1M4.5 5.5V10H9"/></svg>
+  </button>
+  <button type="button" id="sound" aria-label="播放音乐" aria-pressed="false" title="播放音乐 · 糖梅仙子之舞">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8m2.7-10.8a9.5 9.5 0 0 1 0 13.6"/><path class="mute" d="m17 10 4 4m0-4-4 4"/></svg>
+  </button>
+  </div>
+  <script src="./assets/three.min.js"></script>
+  <script src="./light-show.js"></script>
+  <script src="./bloom.js"></script>
+  <script src="./gifts.js"></script>
+  <script src="./view-controls.js"></script>
+  <script src="./winter.js"></script>
+</body>
+</html>
