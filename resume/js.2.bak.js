@@ -13494,7 +13494,7 @@ $(function () {
       $(".W-introduce-me").find("img").hide();
       $(".W-introduce-me").css({
         background:
-          'url("https://carelife.top/web-static/asjl/wx-profile-picture.jpg") no-repeat',
+          'url("https://web-oss.carelife.top/web-static/asjl/wx-profile-picture.jpg") no-repeat',
         "background-size": "cover",
       });
     }
@@ -13527,9 +13527,9 @@ $(function () {
       }, 600);
     });
     var Imgatr = [
-      "https://carelife.top/web-static/asjl/sj_head_bg.jpg",
-      "https://carelife.top/web-static/asjl/sj_head_bg2.jpg",
-      "https://carelife.top/web-static/asjl/sj_head_bg3.jpg",
+      "https://web-oss.carelife.top/web-static/asjl/sj_head_bg.jpg",
+      "https://web-oss.carelife.top/web-static/asjl/sj_head_bg2.jpg",
+      "https://web-oss.carelife.top/web-static/asjl/sj_head_bg3.jpg",
     ];
     var url = Imgatr[Math.floor(Math.random() * Imgatr.length)];
     $(".W-yi-bg").css("background-image", "url(" + url + ")");
@@ -13537,7 +13537,7 @@ $(function () {
       .find("img")
       .attr(
         "src",
-        "https://carelife.top/web-static/asjl/wx-profile-picture.jpg",
+        "https://web-oss.carelife.top/web-static/asjl/wx-profile-picture.jpg",
       );
     var Wjn = [
       {
