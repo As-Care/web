@@ -18,6 +18,10 @@
     canvas:active { cursor: grabbing; }
     :focus-visible { outline: 2px solid #f3d68d; outline-offset: -4px; }
     .controls { z-index: 1; position: fixed; display: flex; gap: 8px; right: max(20px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); }
+    .filing { position: fixed; z-index: 1; bottom: max(6px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); }
+    .filing a { display: block; padding: 5px 10px; border-radius: 14px; background: #040d18b3; color: #c3d2cd; font: 12px/18px system-ui, sans-serif; white-space: nowrap; text-decoration: none; }
+    .filing a:hover, .filing a:focus-visible { color: #ffeabb; text-decoration: underline; }
+    @media (max-width: 760px) { .controls { bottom: calc(max(6px, env(safe-area-inset-bottom)) + 36px); } }
     .still #winter { visibility: hidden; }
     #film, .no-script-film { position: absolute; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
     button {
@@ -67,6 +71,9 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="waves" d="M16 8a6 6 0 0 1 0 8m2.7-10.8a9.5 9.5 0 0 1 0 13.6"/><path class="mute" d="m17 10 4 4m0-4-4 4"/></svg>
   </button>
   </div>
+  <footer class="filing">
+    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">鄂ICP备2026034098号</a>
+  </footer>
   <script src="./assets/three.min.js"></script>
   <script src="./light-show.js"></script>
   <script src="./bloom.js"></script>
